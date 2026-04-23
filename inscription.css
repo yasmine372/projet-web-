@@ -1,0 +1,144 @@
+
+Inscription · CSS
+Copier
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+ 
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #eef2f7;
+    padding: 40px 20px;
+}
+ 
+/* ── CARTE PRINCIPALE ── */
+.division {
+    display: flex;
+    width: 900px;
+    max-width: 95vw;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.13);
+}
+ 
+/* ── PANNEAU GAUCHE ── */
+.inscri1 {
+    width: 42%;
+    background-color: #003f8a;
+    color: #fff;
+    padding: 52px 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+}
+ 
+.inscri1 h3 {
+    font-family: Georgia, serif;
+    font-size: 1.7rem;
+    font-style: italic;
+    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+}
+ 
+.inscri1 p {
+    font-size: 0.92rem;
+    line-height: 1.75;
+    opacity: 0.88;
+}
+ 
+/* ── PANNEAU DROITE (FORMULAIRE) ── */
+.inscription {
+    width: 58%;
+    background: #fff;
+    padding: 44px 40px;
+}
+ 
+.inscription label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #555;
+    margin-top: 14px;
+    margin-bottom: 5px;
+}
+ 
+.inscription input[type="text"],
+.inscription input[type="email"],
+.inscription input[type="date"],
+.inscription input[type="password"] {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid #dde3ec;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    outline: none;
+    background: #f8fafc;
+    transition: border 0.2s, background 0.2s;
+}
+ 
+.inscription input:focus {
+    border-color: #003f8a;
+    background: #fff;
+}
+ 
+/* ── RADIO ── */
+.radio-group {
+    margin-top: 14px;
+    margin-bottom: 4px;
+}
+ 
+.radio-group label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #555;
+    margin-bottom: 8px;
+    display: block;
+}
+ 
+.radio-group input[type="radio"] {
+    accent-color: #003f8a;
+    margin-right: 5px;
+}
+ 
+/* ── BOUTON SUBMIT ── */
+input[type="submit"] {
+    width: 100%;
+    padding: 13px;
+    margin-top: 22px;
+    background-color: #c8941a;
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    font-family: Arial, sans-serif;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 12px rgba(200,148,26,0.35);
+    transition: background 0.2s, transform 0.2s;
+}
+ 
+input[type="submit"]:hover {
+    background-color: #a87516;
+    transform: translateY(-2px);
+}
+ 
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+    .division { flex-direction: column; }
+    .inscri1, .inscription { width: 100%; }
+    .inscri1 { padding: 32px 24px; }
+    .inscription { padding: 32px 24px; }
+}

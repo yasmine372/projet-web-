@@ -1,0 +1,296 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+ 
+body {
+    background-color: #eef2f7;
+    color: #222;
+}
+ 
+/* ── HEADER ── */
+header {
+    background-color: #003f8a;
+    padding: 16px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+}
+ 
+header h1 {
+    font-size: 1.5rem;
+    color: #fff;
+    font-family: Georgia, serif;
+    font-style: italic;
+    letter-spacing: 1px;
+}
+ 
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+ 
+nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 7px 16px;
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 20px;
+    transition: background 0.25s, color 0.25s;
+}
+ 
+nav ul li a:hover {
+    background: #fff;
+    color: #003f8a;
+}
+ 
+/* ── MAIN ── */
+main {
+    width: 85%;
+    max-width: 1000px;
+    margin: 36px auto 60px;
+}
+ 
+/* ── PRODUITS TABLE ── */
+.table-nature {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 14px;
+    margin-bottom: 36px;
+}
+ 
+.table-nature tr {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+ 
+.table-nature tr:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.11);
+}
+ 
+.table-nature td {
+    padding: 20px 24px;
+    vertical-align: middle;
+}
+ 
+.table-nature td:first-child {
+    border-radius: 12px 0 0 12px;
+    width: 60%;
+}
+ 
+.table-nature td:last-child {
+    border-radius: 0 12px 12px 0;
+    width: 40%;
+}
+ 
+.table-nature strong {
+    display: block;
+    font-size: 1.05rem;
+    color: #003f8a;
+    margin-bottom: 4px;
+}
+ 
+.table-nature b {
+    color: #c8941a;
+    font-size: 1rem;
+}
+ 
+/* ── IMAGE PRODUIT ── */
+.place-img {
+    width: 100%;
+    max-width: 220px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+    margin: 0 auto;
+}
+ 
+/* ── BOUTON AJOUTER ── */
+.btn-panier {
+    margin-top: 12px;
+    padding: 9px 22px;
+    background-color: #003f8a;
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+ 
+.btn-panier:hover {
+    background-color: #002d66;
+    transform: translateY(-2px);
+}
+ 
+/* ── SEPARATEUR ── */
+hr {
+    border: none;
+    border-top: 1px solid #dde3ec;
+    margin: 24px 0;
+}
+ 
+/* ── TITRES PANIER ── */
+h2 {
+    font-family: Georgia, serif;
+    font-size: 1.3rem;
+    color: #003f8a;
+    margin-bottom: 12px;
+}
+ 
+/* ── PANIER LISTE ── */
+#panier {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 20px;
+    min-height: 50px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    font-size: 0.95rem;
+    line-height: 2.2;
+}
+ 
+#total {
+    text-align: right;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #c8941a;
+    margin: 10px 0;
+}
+ 
+/* ── BOUTON SUPPRIMER ── */
+button[onclick*="supprimer"] {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: none;
+    border-radius: 50px;
+    padding: 3px 10px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    margin-left: 8px;
+    transition: background 0.2s;
+}
+ 
+button[onclick*="supprimer"]:hover {
+    background: #fecaca;
+}
+ 
+/* ── CHECKOUT BOX ── */
+#checkoutBox {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px 28px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.09);
+    margin-top: 16px;
+}
+ 
+#checkoutBox label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #003f8a;
+    margin-bottom: 5px;
+    margin-top: 14px;
+}
+ 
+#checkoutBox input[type="text"] {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid #dde3ec;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    outline: none;
+    transition: border 0.2s;
+}
+ 
+#checkoutBox input[type="text"]:focus {
+    border-color: #003f8a;
+}
+ 
+/* ── BOUTON VALIDER ── */
+button[onclick*="validerCommande"] {
+    width: 100%;
+    margin-top: 18px;
+    padding: 12px;
+    background-color: #003f8a;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+ 
+button[onclick*="validerCommande"]:hover {
+    background-color: #002d66;
+}
+ 
+/* ── BOUTON CONFIRMER ── */
+button[onclick*="ouvrirCheckout"] {
+    padding: 12px 32px;
+    background-color: #c8941a;
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(200,148,26,0.35);
+    transition: background 0.2s, transform 0.2s;
+}
+ 
+button[onclick*="ouvrirCheckout"]:hover {
+    background-color: #a87516;
+    transform: translateY(-2px);
+}
+ 
+/* ── FOOTER ── */
+footer {
+    background-color: #003f8a;
+    color: #fff;
+    padding: 26px 0;
+    text-align: center;
+    margin-top: 40px;
+}
+ 
+footer .socialmedia {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 0;
+    margin: 0;
+    align-items: center;
+}
+ 
+footer .socialmedia li {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 0.88rem;
+    opacity: 0.9;
+    transition: opacity 0.2s, transform 0.2s;
+    cursor: pointer;
+}
+ 
+footer .socialmedia li:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+}
+ 
+footer .socialmedia li .icon {
+    width: 26px;
+    height: 26px;
+}

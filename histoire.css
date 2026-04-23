@@ -1,0 +1,54 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: #eef2f7; color: #222;
+    font-family: Arial, sans-serif; line-height: 1.8;
+}
+
+h1 {
+    font-family: Georgia, serif; font-size: 1.9rem; font-style: italic;
+    color: #fff; text-align: center; background-color: #003f8a;
+    padding: 44px 24px; letter-spacing: 0.5px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+}
+
+/* Zone de contenu centree */
+.content-wrap {
+    max-width: 860px; margin: 0 auto; padding: 40px 28px 64px;
+}
+
+h2 {
+    font-family: Georgia, serif; font-size: 1.35rem; color: #003f8a;
+    margin: 36px 0 14px; padding-bottom: 8px;
+    border-bottom: 2px solid #dde3ec;
+}
+
+p {
+    font-size: 0.97rem; color: #333;
+    margin-bottom: 18px; text-align: justify;
+}
+
+p em {
+    display: block; font-family: Georgia, serif; font-style: italic;
+    font-size: 1.05rem; color: #003f8a;
+    background: #fff; border-left: 4px solid #c8941a;
+    border-radius: 0 8px 8px 0;
+    padding: 14px 20px; margin: 0 0 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+}
+
+strong { color: #003f8a; }
+
+/* Photo flottante */
+.photo-section {
+    float: right; width: 240px; margin: 0 0 20px 28px;
+}
+.photo-section img {
+    width: 100%; border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.14);
+    transition: transform 0.3s;
+}
+.photo-section img:hover { transform: scale(1.03); }
+
+/* Clearfix */
+.content-wrap::after { content: ''; display: block; clear: both; }

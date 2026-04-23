@@ -1,0 +1,146 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Georgia, serif;
+}
+
+body {
+    background-color: #eef2f7;
+    color: #222;
+}
+
+/* ── HEADER ── */
+header {
+    background-color: #003f8a;
+    padding: 16px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+}
+
+header h1 {
+    font-size: 1.5rem;
+    color: #fff;
+    font-style: italic;
+    letter-spacing: 1px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 7px 16px;
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 20px;
+    transition: background 0.25s, color 0.25s;
+}
+
+nav ul li a:hover {
+    background: #fff;
+    color: #003f8a;
+}
+
+/* ── MAIN ── */
+main {
+    text-align: center;
+    padding: 40px 20px 60px;
+}
+
+/* ── PHOTO ── */
+.photos img {
+    width: 82%;
+    max-width: 880px;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 16px;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.18);
+    transition: transform 0.3s;
+}
+
+.photos img:hover {
+    transform: scale(1.02);
+}
+
+/* ── BUTTONS ── */
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 32px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 32px;
+    background-color: #c8941a;
+    color: #fff;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-weight: 700;
+    font-size: 0.92rem;
+    border-radius: 30px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 12px rgba(200,148,26,0.35);
+    transition: background 0.2s, transform 0.2s;
+}
+
+.btn:hover {
+    background-color: #a87516;
+    transform: translateY(-2px);
+}
+
+/* ── FOOTER ── */
+footer {
+    background-color: #003f8a;
+    color: #fff;
+    padding: 26px 0;
+    text-align: center;
+}
+
+footer .footer1 {
+    max-width: 900px;
+    margin: auto;
+}
+
+footer .socialmedia {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 0;
+    margin: 0;
+    align-items: center;
+}
+
+footer .socialmedia li {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-family: Arial, sans-serif;
+    font-size: 0.88rem;
+    opacity: 0.9;
+    transition: opacity 0.2s, transform 0.2s;
+    cursor: pointer;
+}
+
+footer .socialmedia li:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+}
+
+footer .socialmedia li .icon {
+    width: 26px;
+    height: 26px;
+}

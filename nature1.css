@@ -1,0 +1,129 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #eef2f7; /* ancien gris → bleu très clair moderne */
+    color: #222;
+}
+
+header {
+    background: #003f8a; /* bleu foncé pro */
+    color: #fff;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+}
+
+header h1 {
+    font-size: 2rem;
+    margin: 0;
+}
+
+/* NAV */
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.4);
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    background-color: #fff;
+    color: #003f8a;
+    text-decoration: none;
+}
+
+/* MAIN */
+main {
+    width: 90%;
+    max-width: 1200px;
+    margin: 20px auto;
+}
+
+main h2 {
+    text-align: center;
+    color: #003f8a;
+    margin-bottom: 20px;
+}
+
+/* TABLE */
+.table-nature {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 15px; 
+    margin-bottom: 50px;
+}
+
+.table-nature td {
+    border: 1px solid #003f8a;
+    padding: 10px;
+    background-color: #dbe9ff; /* bleu clair moderne */
+    vertical-align: middle;
+    border-radius: 10px;
+}
+
+.table-nature strong {
+    font-size: 1.2em;
+    color: #003f8a;
+}
+
+/* IMAGE */
+.place-img {
+    width: 250px;
+    height: 150px;
+    border-radius: 15px;
+    margin: 0 auto;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.place-img:hover {
+    transform: scale(1.05);
+}
+
+/* FOOTER */
+footer {
+    background-color: #003f8a; /* même bleu que header */
+    color: #fff;
+    padding: 20px 0;
+    text-align: center;
+    font-family: Arial;
+    margin-top: 50px;
+}
+
+footer .socialmedia {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 30px; 
+    padding: 0;
+    margin: 0;
+    align-items: center;
+}
+
+footer .socialmedia li {
+    display: flex;
+    align-items: center;
+    gap: 10px; 
+    font-weight: bold;
+}
+
+footer .socialmedia li .icon {
+    width: 30px;
+    height: 30px;
+    transition: transform 0.3s;
+}
+
+footer .socialmedia li .icon:hover {
+    transform: scale(1.1);
+}
