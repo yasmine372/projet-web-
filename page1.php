@@ -1,3 +1,4 @@
+<?php session_start(); ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,14 +13,20 @@
     <h1>Let's discover Tunisia</h1>
     <nav>
         <ul>
-            <li><a href="page1.html">Home</a></li>
-            <li><a href="inscription.html">Inscription</a></li>
+            <li><a href="page1.php">Home</a></li>
+
+            <?php if (isset($_SESSION["user_id"])): ?>
+                
+                <li><a href="compte.php">Mon Compte</a></li>
+            <?php else: ?>
+                <!-- Pas connecté : on affiche Inscription -->
+                <li><a href="inscription.php">Inscription</a></li>
+            <?php endif; ?>
+
             <li><a href="histoire.html">Histoire</a></li>
-            <li>
-                <a href="panier.html">
-                    <img src="panier.jpg" alt="Panier" class="rond">
-                </a>
-            </li>
+            <li><a href="Panier redirect.php">
+                <img src="panier.jpg" alt="Panier" class="rond">
+            </a></li>
         </ul>
     </nav>
 </header>
@@ -84,6 +91,7 @@
     sliderImg.src = images[0];
     sliderImg.style.opacity = 1;
     setInterval(slider, 3000);
+
     function choisirGouvernorat(event, ville) {
         event.preventDefault();
         if (ville === "Tunis")   window.location.href = "tunis.html";

@@ -10,7 +10,6 @@ body {
     color: #222;
 }
 
-/* ── HEADER ── */
 header {
     background-color: #003f8a;
     padding: 16px 48px;
@@ -61,7 +60,6 @@ nav ul li a:hover {
 
 .rond:hover { transform: scale(1.12); }
 
-/* ── SLIDER ── */
 .slider {
     text-align: center;
     margin: 36px auto 28px;
@@ -77,7 +75,6 @@ nav ul li a:hover {
     transition: opacity 0.5s ease;
 }
 
-/* ── DROPDOWN ── */
 .dropdown {
     position: relative;
     width: max-content;
@@ -141,7 +138,6 @@ nav ul li a:hover {
 
 .dropdown:hover .dropdown-content { display: block; }
 
-/* ── BEST PLACES ── */
 .best-places {
     width: 86%;
     margin: 0 auto 50px;
@@ -197,7 +193,6 @@ nav ul li a:hover {
     background: #002d66;
 }
 
-/* ── FOOTER ── */
 footer {
     background-color: #003f8a;
     color: #fff;

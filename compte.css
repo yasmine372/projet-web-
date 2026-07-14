@@ -1,0 +1,139 @@
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+}
+
+body {
+    background-color: #eef2f7; 
+    color: #222;
+    font-family: Arial, sans-serif; 
+    line-height: 1.8;
+}
+
+h1 {
+    font-family: Georgia, serif; 
+    font-size: 1.9rem; 
+    font-style: italic;
+    color: #fff; 
+    text-align: center; 
+    background-color: #003f8a;
+    padding: 44px 24px; 
+    letter-spacing: 0.5px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+}
+
+/* Zone de contenu centree */
+.content-wrap {
+    max-width: 860px; 
+    margin: 0 auto; 
+    padding: 40px 28px 64px;
+}
+
+h2 {
+    font-family: Georgia, serif; 
+    font-size: 1.35rem; 
+    color: #003f8a;
+    margin: 36px 0 14px; 
+    padding-bottom: 8px;
+    border-bottom: 2px solid #dde3ec;
+}
+
+p {
+    font-size: 0.97rem; 
+    color: #333;
+    margin-bottom: 12px;
+}
+
+strong { 
+    color: #003f8a; 
+}
+
+/* Boîte d'informations */
+.infos-box {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    margin-bottom: 30px;
+}
+
+.infos-box p {
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.infos-box p:last-child {
+    border-bottom: none;
+}
+
+
+.commandes-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0 30px;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+}
+
+.commandes-table thead {
+    background-color: #003f8a;
+    color: white;
+}
+
+.commandes-table th {
+    padding: 14px;
+    text-align: left;
+    font-weight: bold;
+    font-family: Georgia, serif;
+}
+
+.commandes-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #eee;
+}
+
+.commandes-table tr:last-child td {
+    border-bottom: none;
+}
+
+.commandes-table tbody tr:hover {
+    background-color: #f9f9f9;
+}
+
+.statut {
+    background: #c8941a;
+    color: white;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+/* Bouton Déconnexion */
+.logout-section {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 2px solid #dde3ec;
+}
+
+.btn-logout {
+    display: inline-block;
+    background-color: #c8941a;
+    color: white;
+    padding: 12px 30px;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: background-color 0.3s;
+    cursor: pointer;
+    border: none;
+}
+
+.btn-logout:hover {
+    background-color: #a87a14;
+}

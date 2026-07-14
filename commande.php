@@ -1,43 +1,48 @@
 <?php
 session_start();
 
-// ✅ vérifier si l'utilisateur est connecté
+
 if (!isset($_SESSION["user_id"])) {
-    echo "<script>
-        alert('Vous devez vous connecter !');
-        window.location.href = 'login.html';
-    </script>";
+    header("Location: login.html");
     exit();
 }
 
 $conn = mysqli_connect("localhost", "root", "", "projweb1");
 
 if (!$conn) {
-    die("Connexion echouee : " . mysqli_connect_error());
+    die("Erreur connexion à la base de données");
 }
 
-// récupérer l'id de l'utilisateur connecté
-$user_id   = $_SESSION["user_id"];
-$telephone = $_POST["telephone"];
-$adresse   = $_POST["adresse"];
-$produits  = $_POST["produits"];
-$total     = $_POST["total"];
+$user_id = $_SESSION["user_id"];
+$telephone = isset($_POST["telephone"]) ? trim($_POST["telephone"]) : "";
+$adresse = isset($_POST["adresse"]) ? trim($_POST["adresse"]) : "";
+$produits = isset($_POST["produits"]) ? trim($_POST["produits"]) : "";
+$total = isset($_POST["total"]) ? (int)$_POST["total"] : 0;
 
-// ✅ insérer la commande liée à l'utilisateur
-$requete = "INSERT INTO commandes (user_id, telephone, adresse, produits, total)
-            VALUES ('$user_id', '$telephone', '$adresse', '$produits', '$total')";
 
-if (mysqli_query($conn, $requete)) {
-    echo "<script>
-        alert('Commande validee ! Merci " . $_SESSION['prenom'] . "');
-        window.location.href = 'page1.html';
-    </script>";
+if (empty($telephone) || empty($adresse) || empty($produits) || $total <= 0) {
+    echo "<script>alert('Erreur : données invalides'); window.history.back();</script>";
+    exit();
+}
+
+
+$stmt = $conn->prepare("INSERT INTO commandes (user_id, telephone, adresse, produits, total, date_commande) 
+                        VALUES (?, ?, ?, ?, ?, NOW())");
+
+if (!$stmt) {
+    die("Erreur préparation requête: " . $conn->error);
+}
+
+$stmt->bind_param("isssi", $user_id, $telephone, $adresse, $produits, $total);
+
+if ($stmt->execute()) {
+    
+    echo "<script>alert('✅ Commande validée avec succès!'); window.location.href = 'compte.php';</script>";
 } else {
-    echo "<script>
-        alert('Erreur commande !');
-        window.location.href = 'panier.html';
-    </script>";
+   
+    echo "<script>alert('❌ Erreur lors de l\\'enregistrement: " . $stmt->error . "'); window.history.back();</script>";
 }
 
+$stmt->close();
 mysqli_close($conn);
 ?>

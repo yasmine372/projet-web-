@@ -1,296 +1,495 @@
-* {
+
+*, *::before, *::after {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
 }
- 
+
 body {
-    background-color: #eef2f7;
-    color: #222;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6fb;
+    color: #1a2a3a;
+    line-height: 1.6;
+    min-height: 100vh;
 }
- 
+
 /* ── HEADER ── */
 header {
-    background-color: #003f8a;
-    padding: 16px 48px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.25);
-}
- 
-header h1 {
-    font-size: 1.5rem;
+    background: linear-gradient(135deg, #003f8a 0%, #005bbf 100%);
     color: #fff;
-    font-family: Georgia, serif;
-    font-style: italic;
-    letter-spacing: 1px;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+    box-shadow: 0 4px 18px rgba(0, 63, 138, 0.22);
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
- 
-nav ul {
+
+header h1 {
+    font-size: 1.45rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    color: #fff;
+}
+
+header nav ul {
     list-style: none;
     display: flex;
     gap: 8px;
     align-items: center;
 }
- 
-nav ul li a {
-    color: #fff;
+
+header nav ul li a {
+    color: rgba(255, 255, 255, 0.88);
     text-decoration: none;
-    font-size: 0.88rem;
     font-weight: 600;
-    padding: 7px 16px;
-    border: 1px solid rgba(255,255,255,0.35);
-    border-radius: 20px;
-    transition: background 0.25s, color 0.25s;
+    font-size: 0.9rem;
+    padding: 8px 18px;
+    border-radius: 50px;
+    transition: background 0.22s, color 0.22s;
+    letter-spacing: 0.3px;
 }
- 
-nav ul li a:hover {
-    background: #fff;
-    color: #003f8a;
+
+header nav ul li a:hover {
+    background: rgba(255, 255, 255, 0.18);
+    color: #fff;
 }
- 
+
 /* ── MAIN ── */
 main {
-    width: 85%;
-    max-width: 1000px;
-    margin: 36px auto 60px;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 40px 24px 60px;
 }
- 
-/* ── PRODUITS TABLE ── */
+
+/* ── Titres de section ── */
+main h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #003f8a;
+    margin: 36px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 3px solid #c8941a;
+    display: inline-block;
+}
+
+main h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #003f8a;
+    margin-top: 16px;
+}
+
+hr {
+    border: none;
+    border-top: 1.5px solid #d8e4f5;
+    margin: 32px 0;
+}
+
+/* ── BOUTONS CATÉGORIE ── */
+.categories-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin: 36px 0 32px;
+}
+
+.btn-categorie {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 28px;
+    background: #fff;
+    color: #003f8a;
+    border: 2px solid #003f8a;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 2px 10px rgba(0, 63, 138, 0.08);
+    letter-spacing: 0.3px;
+}
+
+.btn-categorie:hover {
+    background: #003f8a;
+    color: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(0, 63, 138, 0.22);
+}
+
+.btn-categorie.active {
+    background: #c8941a;
+    color: #fff;
+    border-color: #c8941a;
+    box-shadow: 0 6px 18px rgba(200, 148, 26, 0.30);
+    transform: translateY(-2px);
+}
+
+/* ── SECTIONS CATÉGORIE ── */
+.categorie-section {
+    animation: fadeIn 0.35s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── TABLE PRODUITS ── */
 .table-nature {
     width: 100%;
     border-collapse: separate;
-    border-spacing: 0 14px;
-    margin-bottom: 36px;
+    border-spacing: 0 16px;
 }
- 
+
 .table-nature tr {
     background: #fff;
-    border-radius: 12px;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.07);
-    transition: transform 0.2s, box-shadow 0.2s;
+    border-radius: 14px;
+    box-shadow: 0 3px 14px rgba(0, 63, 138, 0.08);
+    transition: box-shadow 0.22s, transform 0.22s;
 }
- 
+
 .table-nature tr:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 6px 18px rgba(0,0,0,0.11);
+    box-shadow: 0 8px 28px rgba(0, 63, 138, 0.14);
+    transform: translateY(-2px);
 }
- 
+
 .table-nature td {
     padding: 20px 24px;
     vertical-align: middle;
 }
- 
+
 .table-nature td:first-child {
-    border-radius: 12px 0 0 12px;
-    width: 60%;
+    border-radius: 14px 0 0 14px;
+    border-left: 5px solid #003f8a;
 }
- 
+
 .table-nature td:last-child {
-    border-radius: 0 12px 12px 0;
-    width: 40%;
+    border-radius: 0 14px 14px 0;
+    width: 160px;
+    text-align: center;
 }
- 
-.table-nature strong {
+
+.table-nature td strong {
     display: block;
-    font-size: 1.05rem;
+    font-size: 1.08rem;
+    font-weight: 700;
     color: #003f8a;
-    margin-bottom: 4px;
+    margin-bottom: 6px;
 }
- 
-.table-nature b {
+
+.table-nature td b {
     color: #c8941a;
     font-size: 1rem;
+    font-weight: 700;
 }
- 
+
 /* ── IMAGE PRODUIT ── */
 .place-img {
-    width: 100%;
-    max-width: 220px;
-    height: 140px;
+    width: 130px;
+    height: 110px;
     object-fit: cover;
     border-radius: 10px;
+    border: 2px solid #d8e4f5;
     display: block;
     margin: 0 auto;
+    transition: transform 0.22s;
 }
- 
-/* ── BOUTON AJOUTER ── */
+
+.table-nature tr:hover .place-img {
+    transform: scale(1.05);
+}
+
+/* ── BOUTON AJOUTER AU PANIER ── */
 .btn-panier {
-    margin-top: 12px;
-    padding: 9px 22px;
-    background-color: #003f8a;
+    background: #003f8a;
     color: #fff;
     border: none;
-    border-radius: 20px;
+    padding: 9px 20px;
+    border-radius: 8px;
     font-size: 0.88rem;
     font-weight: 700;
     cursor: pointer;
-    transition: background 0.2s, transform 0.2s;
+    margin-top: 12px;
+    transition: background 0.22s, transform 0.15s, box-shadow 0.22s;
+    box-shadow: 0 2px 8px rgba(0, 63, 138, 0.18);
+    letter-spacing: 0.2px;
 }
- 
+
 .btn-panier:hover {
-    background-color: #002d66;
+    background: #c8941a;
     transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(200, 148, 26, 0.28);
 }
- 
-/* ── SEPARATEUR ── */
-hr {
-    border: none;
-    border-top: 1px solid #dde3ec;
-    margin: 24px 0;
+
+.btn-panier:active {
+    transform: scale(0.97);
 }
- 
-/* ── TITRES PANIER ── */
-h2 {
-    font-family: Georgia, serif;
-    font-size: 1.3rem;
-    color: #003f8a;
-    margin-bottom: 12px;
+
+/* ── NOTIFICATION PANIER ── */
+.notif-panier {
+    position: fixed;
+    top: 22px;
+    right: 24px;
+    background: #003f8a;
+    color: #fff;
+    padding: 13px 24px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.93rem;
+    box-shadow: 0 6px 24px rgba(0, 63, 138, 0.28);
+    z-index: 9999;
+    display: none;
+    border-left: 5px solid #c8941a;
+    animation: slideIn 0.3s ease;
 }
- 
-/* ── PANIER LISTE ── */
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(70px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ── PANIER SECTION ── */
 #panier {
     background: #fff;
-    border-radius: 10px;
-    padding: 16px 20px;
-    min-height: 50px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
-    font-size: 0.95rem;
-    line-height: 2.2;
-}
- 
-#total {
-    text-align: right;
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: #c8941a;
-    margin: 10px 0;
-}
- 
-/* ── BOUTON SUPPRIMER ── */
-button[onclick*="supprimer"] {
-    background: #fee2e2;
-    color: #b91c1c;
-    border: none;
-    border-radius: 50px;
-    padding: 3px 10px;
-    font-size: 0.8rem;
-    cursor: pointer;
-    margin-left: 8px;
-    transition: background 0.2s;
-}
- 
-button[onclick*="supprimer"]:hover {
-    background: #fecaca;
-}
- 
-/* ── CHECKOUT BOX ── */
-#checkoutBox {
-    background: #fff;
     border-radius: 12px;
-    padding: 24px 28px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.09);
-    margin-top: 16px;
+    border: 1.5px solid #d8e4f5;
+    min-height: 60px;
+    padding: 6px 0;
+    margin-bottom: 6px;
+    box-shadow: 0 2px 12px rgba(0, 63, 138, 0.06);
 }
- 
-#checkoutBox label {
-    display: block;
+
+#panier-vide {
+    color: #8fa4c0;
+    font-style: italic;
+    padding: 14px 18px;
+    font-size: 0.95rem;
+}
+
+.ligne-panier {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 18px;
+    border-bottom: 1px solid #edf2fa;
+    font-size: 0.96rem;
+    transition: background 0.15s;
+}
+
+.ligne-panier:last-child {
+    border-bottom: none;
+}
+
+.ligne-panier:hover {
+    background: #f7faff;
+}
+
+.ligne-panier span b {
+    color: #c8941a;
+}
+
+.ligne-panier button {
+    background: #fff0f0;
+    color: #c0392b;
+    border: 1.5px solid #f5c6c6;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    font-weight: 700;
+    cursor: pointer;
     font-size: 0.85rem;
+    transition: background 0.18s, transform 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ligne-panier button:hover {
+    background: #c0392b;
+    color: #fff;
+    border-color: #c0392b;
+    transform: scale(1.12);
+}
+
+#total {
+    font-size: 1.13rem;
     font-weight: 700;
     color: #003f8a;
-    margin-bottom: 5px;
-    margin-top: 14px;
-}
- 
-#checkoutBox input[type="text"] {
-    width: 100%;
-    padding: 10px 14px;
-    border: 1.5px solid #dde3ec;
+    margin-top: 10px;
+    padding: 10px 18px;
+    background: #eaf0fb;
     border-radius: 8px;
-    font-size: 0.92rem;
+    display: inline-block;
+}
+
+/* ── FORMULAIRE COMMANDE ── */
+form {
+    background: #fff;
+    border-radius: 14px;
+    border: 1.5px solid #d8e4f5;
+    padding: 28px 32px;
+    box-shadow: 0 3px 16px rgba(0, 63, 138, 0.07);
+    max-width: 560px;
+}
+
+form label {
+    font-weight: 700;
+    color: #003f8a;
+    font-size: 0.93rem;
+    display: block;
+    margin-bottom: 6px;
+    letter-spacing: 0.2px;
+}
+
+form input[type="text"],
+form input[type="tel"] {
+    width: 100%;
+    padding: 11px 16px;
+    border: 1.5px solid #c2d3ef;
+    border-radius: 8px;
+    font-size: 0.96rem;
+    font-family: inherit;
+    color: #1a2a3a;
+    background: #f7faff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    margin-bottom: 20px;
     outline: none;
-    transition: border 0.2s;
 }
- 
-#checkoutBox input[type="text"]:focus {
+
+form input[type="text"]:focus,
+form input[type="tel"]:focus {
     border-color: #003f8a;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(0, 63, 138, 0.12);
 }
- 
+
+form input[type="text"]::placeholder,
+form input[type="tel"]::placeholder {
+    color: #aabcd4;
+    font-weight: 400;
+}
+
 /* ── BOUTON VALIDER ── */
-button[onclick*="validerCommande"] {
-    width: 100%;
-    margin-top: 18px;
-    padding: 12px;
-    background-color: #003f8a;
+.btn-valider {
+    background: #c8941a;
     color: #fff;
     border: none;
-    border-radius: 8px;
-    font-size: 0.95rem;
+    padding: 13px 36px;
+    border-radius: 10px;
+    font-size: 1rem;
     font-weight: 700;
     cursor: pointer;
-    transition: background 0.2s;
+    letter-spacing: 0.3px;
+    transition: background 0.22s, transform 0.15s, box-shadow 0.22s;
+    box-shadow: 0 4px 16px rgba(200, 148, 26, 0.25);
+    margin-top: 4px;
 }
- 
-button[onclick*="validerCommande"]:hover {
-    background-color: #002d66;
-}
- 
-/* ── BOUTON CONFIRMER ── */
-button[onclick*="ouvrirCheckout"] {
-    padding: 12px 32px;
-    background-color: #c8941a;
-    color: #fff;
-    border: none;
-    border-radius: 30px;
-    font-size: 0.92rem;
-    font-weight: 700;
-    cursor: pointer;
-    box-shadow: 0 4px 12px rgba(200,148,26,0.35);
-    transition: background 0.2s, transform 0.2s;
-}
- 
-button[onclick*="ouvrirCheckout"]:hover {
-    background-color: #a87516;
+
+.btn-valider:hover {
+    background: #a97615;
     transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(200, 148, 26, 0.35);
 }
- 
+
+.btn-valider:active {
+    transform: scale(0.97);
+}
+
 /* ── FOOTER ── */
 footer {
-    background-color: #003f8a;
+    background: linear-gradient(135deg, #003f8a 0%, #005bbf 100%);
     color: #fff;
-    padding: 26px 0;
+    padding: 28px 0 24px;
     text-align: center;
-    margin-top: 40px;
+    margin-top: 60px;
+    box-shadow: 0 -4px 18px rgba(0, 63, 138, 0.15);
 }
- 
+
 footer .socialmedia {
     list-style: none;
     display: flex;
     justify-content: center;
-    gap: 40px;
+    gap: 36px;
     padding: 0;
     margin: 0;
     align-items: center;
+    flex-wrap: wrap;
 }
- 
+
 footer .socialmedia li {
     display: flex;
     align-items: center;
-    gap: 9px;
-    font-size: 0.88rem;
-    opacity: 0.9;
-    transition: opacity 0.2s, transform 0.2s;
-    cursor: pointer;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: rgba(255, 255, 255, 0.85);
+    letter-spacing: 0.2px;
 }
- 
-footer .socialmedia li:hover {
-    opacity: 1;
-    transform: translateY(-2px);
-}
- 
+
 footer .socialmedia li .icon {
-    width: 26px;
-    height: 26px;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    transition: transform 0.25s, opacity 0.25s;
+    opacity: 0.85;
+}
+
+footer .socialmedia li .icon:hover {
+    transform: scale(1.15);
+    opacity: 1;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 640px) {
+    header {
+        padding: 0 16px;
+        flex-direction: column;
+        height: auto;
+        padding: 16px;
+        gap: 12px;
+    }
+
+    header h1 {
+        font-size: 1.15rem;
+    }
+
+    header nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 4px;
+    }
+
+    main {
+        padding: 24px 14px 40px;
+    }
+
+    .table-nature td {
+        padding: 14px 14px;
+    }
+
+    .table-nature td:last-child {
+        width: 110px;
+    }
+
+    .place-img {
+        width: 95px;
+        height: 80px;
+    }
+
+    form {
+        padding: 20px 18px;
+    }
+
+    footer .socialmedia {
+        flex-direction: column;
+        gap: 14px;
+    }
 }

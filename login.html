@@ -8,7 +8,6 @@
 <body>
 
 <div class="connexion">
-
     <form action="login.php" method="post">
         <h2>Connexion</h2>
 
@@ -18,14 +17,22 @@
         <label>Mot de passe</label>
         <input type="password" name="mdp" placeholder="Votre mot de passe" required>
 
+        <input type="hidden" name="redirect" id="redirect">
+
         <button type="submit">Se connecter</button>
     </form>
 
     <div class="lien">
-        Pas encore inscrit ? <a href="inscription.html">S'inscrire ici</a>
+        Pas encore inscrit ? <a href="inscription.php" id="lienInscription">S'inscrire ici</a>
     </div>
-
 </div>
+
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const redirect = params.get("redirect") || "home.html";
+    document.getElementById("redirect").value = redirect;
+    document.getElementById("lienInscription").href = "inscription.php?redirect=login&after=" + redirect;
+</script>
 
 </body>
 </html>
